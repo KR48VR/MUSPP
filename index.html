@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Design AI in One Term — One-Page Snapshot · SUTD 02.546</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:        #D31145;
+    --red-dark:   #9E0A30;
+    --red-light:  #F8E3E9;
+    --black:      #111111;
+    --charcoal:   #2A2A2A;
+    --gray:       #6B6B6B;
+    --gray-light: #B5B5B5;
+    --cream:      #F5F4F1;
+    --border:     #E5E2DC;
+    --white:      #FFFFFF;
+
+    /* Five domain colours, chosen for print + colour-blind friendliness */
+    --d-gov:     #D31145;
+    --d-citizen: #2D7D7A;
+    --d-learn:   #B8860B;
+    --d-work:    #2F4F6B;
+    --d-design:  #6B4A7A;
+
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Print: A3 landscape */
+  @page { size: A3 landscape; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #DDD; }
+  body {
+    font-family: var(--sans);
+    color: var(--charcoal);
+    font-size: 12px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The page — A3 landscape, fixed size so content fits one page.
+     Grid: header, headline-band, main (fills available), conclude-band. No footer. */
+  .page {
+    width: 16.535in;       /* 420 mm */
+    height: 11.693in;      /* 297 mm */
+    background: var(--white);
+    margin: 20px auto;
+    box-shadow: 0 4px 24px rgba(0,0,0,.15);
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    overflow: hidden;
+    position: relative;
+  }
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; width: 100%; height: 100vh; }
+  }
+
+  /* ===== Header strip ===== */
+  .header {
+    background: var(--black);
+    color: var(--white);
+    padding: 9px 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-left: 8px solid var(--red);
+  }
+  .header .left { display: flex; align-items: center; gap: 12px; }
+  .header .dot { width: 9px; height: 9px; background: var(--red); }
+  .header .brand { font-family: var(--serif); font-weight: 700; font-size: 14px; }
+  .header .right { font-size: 10px; color: var(--gray-light); letter-spacing: .05em; }
+
+  /* ===== Headline band ===== */
+  .headline-band {
+    padding: 14px 30px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.14;
+    margin: 6px 0 12px;
+    letter-spacing: -.005em;
+  }
+  .movements {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 2px;
+  }
+  .movement {
+    background: var(--cream);
+    border-left: 4px solid var(--red);
+    padding: 9px 13px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .movement .arc {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .movement .arc .arrow { color: var(--red); margin: 0 4px; }
+  .movement .body { font-size: 11px; color: var(--charcoal); margin: 0; line-height: 1.35; }
+  .movement .stat {
+    font-size: 10.5px;
+    color: var(--gray);
+    font-style: italic;
+    border-top: 1px dotted var(--gray-light);
+    padding-top: 5px;
+    margin-top: auto;
+    line-height: 1.35;
+  }
+  .movement .stat strong { color: var(--red); font-weight: 700; font-style: normal; }
+
+  /* ===== Main grid ===== */
+  .main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;   /* matrix : right column */
+    gap: 20px;
+    padding: 14px 30px 12px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ===== Section titles ===== */
+  .sec-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--black);
+    margin: 0 0 3px;
+  }
+  .sec-sub {
+    font-size: 10.5px;
+    color: var(--gray);
+    margin: 0 0 8px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  /* ===== 2x2 matrix ===== */
+  .matrix-wrap { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; min-height: 0; }
+  .matrix {
+    display: grid;
+    grid-template-columns: 36px 1fr 1fr;
+    /* Asymmetric: top row smaller (1+7 chips), bottom row larger (9+10 chips) */
+    grid-template-rows: 0.65fr 1fr 22px;
+    gap: 5px;
+    min-height: 0;
+  }
+  .matrix .cell-empty { background: transparent; }
+  .matrix .row-head {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gray);
+    background: var(--cream);
+    text-align: center;
+    line-height: 1.15;
+    padding: 4px 2px;
+  }
+  .matrix .row-head.high { background: var(--red-light); color: var(--red-dark); }
+  .matrix .axis-x {
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: var(--gray);
+    letter-spacing: .15em; text-transform: uppercase;
+  }
+
+  /* Quadrants — chips spread to fill vertical space */
+  .q {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 11px 13px 13px;
+    display: flex; flex-direction: column; min-height: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .q.star { border: 2px solid var(--red); background: #FFFCFD; }
+  .q.star::after {
+    content: "★";
+    position: absolute; top: 6px; right: 12px;
+    color: var(--red); font-size: 18px;
+  }
+  .q .q-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .q .q-title .count { color: var(--red); font-size: 15px; }
+  /* Chips spread vertically using align-content to fill the quadrant */
+  .q .chips {
+    display: flex; flex-wrap: wrap; gap: 7px;
+    align-content: space-around;   /* distribute chip rows across vertical space */
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Chips for each solution — bigger and more readable */
+  .chip {
+    display: inline-flex; align-items: center;
+    padding: 7px 13px;
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--white);
+    border-radius: 2px;
+    cursor: default;
+    max-width: 100%;
+  }
+  .chip.gov     { background: var(--d-gov); }
+  .chip.citizen { background: var(--d-citizen); }
+  .chip.learn   { background: var(--d-learn); }
+  .chip.work    { background: var(--d-work); }
+  .chip.design  { background: var(--d-design); }
+
+  /* Legend */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--charcoal);
+    padding: 8px 0 0;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-item .sw { width: 12px; height: 12px; display: inline-block; }
+  .legend-item .sw.gov { background: var(--d-gov); }
+  .legend-item .sw.citizen { background: var(--d-citizen); }
+  .legend-item .sw.learn { background: var(--d-learn); }
+  .legend-item .sw.work { background: var(--d-work); }
+  .legend-item .sw.design { background: var(--d-design); }
+  .legend .note { color: var(--gray); font-style: italic; margin-left: auto; }
+
+  /* ===== Right column — stretched so JD + balance fill vertical height ===== */
+  .right-col {
+    display: grid;
+    grid-template-rows: auto 1fr;   /* JD takes natural height; balance fills the rest */
+    gap: 14px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* JD change types */
+  .jd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .jd-card {
+    background: var(--cream);
+    border-left: 3px solid var(--red);
+    padding: 9px 13px 11px;
+  }
+  .jd-card .label {
+    font-size: 9.5px; font-weight: 700; color: var(--red);
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .jd-card h3 {
+    font-family: var(--serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--black);
+    margin: 2px 0 1px;
+    line-height: 1.2;
+  }
+  .jd-card .who { font-size: 10.5px; color: var(--gray); font-style: italic; margin-bottom: 5px; }
+  .jd-card .ba {
+    font-size: 10.5px; color: var(--charcoal);
+    display: grid; grid-template-columns: auto 1fr; gap: 3px 7px;
+    line-height: 1.32;
+  }
+  .jd-card .ba .k { font-size: 9px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: .08em; padding-top: 1px; }
+  .jd-card .ba em { color: var(--charcoal); font-style: italic; }
+
+  /* Balance — 6 positive + 1 critical. Now stretches to fill remaining column height. */
+  .balance-section {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 0;
+    gap: 6px;
+  }
+  .balance-head { }
+  .balance {
+    display: grid;
+    grid-template-columns: 6fr 1fr;
+    gap: 8px;
+    min-height: 0;
+  }
+  .balance .positive {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;     /* 2 rows of 3 quote cards each */
+    gap: 6px;
+    min-height: 0;
+  }
+  .balance .pq {
+    background: var(--cream);
+    border-left: 3px solid var(--d-citizen);
+    padding: 8px 11px;
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--black);
+    font-family: var(--serif);
+    line-height: 1.32;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .balance .pq cite { display: block; font-style: normal; font-family: var(--sans); font-size: 9px; color: var(--gray); margin-top: 5px; }
+  .balance .nq {
+    background: #FBE9EC;
+    border-left: 3px solid var(--red);
+    padding: 8px 11px;
+    font-size: 10.5px;
+    font-style: italic;
+    color: var(--black);
+    font-family: var(--serif);
+    line-height: 1.32;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .balance .nq cite { display: block; font-style: normal; font-family: var(--sans); font-size: 9px; color: var(--gray); margin-top: 5px; }
+
+  /* ===== Full-width concluding band (bottom of page) ===== */
+  .conclude-band {
+    background: var(--black);
+    color: var(--white);
+    padding: 13px 30px 14px;
+    border-left: 8px solid var(--red);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .conclude-band .label {
+    font-size: 9px; font-weight: 700; color: var(--red-light);
+    letter-spacing: .22em; text-transform: uppercase;
+    margin-bottom: 4px;
+    grid-column: 1 / -1;
+  }
+  .conclude-band blockquote {
+    font-family: var(--serif); font-style: italic;
+    font-size: 11.5px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+    color: var(--white);
+  }
+  .conclude-band cite {
+    font-style: normal; font-size: 8.5px;
+    color: var(--gray-light);
+    display: block;
+  }
+  .conclude-band .col.bookend blockquote {
+    color: var(--red-light);
+  }
+  .conclude-band .col.bookend {
+    border-left: 2px solid var(--red);
+    padding-left: 14px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ============ HEADER ============ -->
+  <div class="header">
+    <div class="left">
+      <span class="dot"></span>
+      <span class="brand">Design AI in One Term · SUTD 02.546 Creating the Frontiers of the No-Code Smart City</span>
+    </div>
+    <div class="right">
+      2026 Trimester 1 · Instructors: Poon King Wang · Dr Qian Huang (Cathy)
+    </div>
+  </div>
+
+  <!-- ============ HEADLINE BAND ============ -->
+  <div class="headline-band">
+    <div class="eyebrow">The Snapshot</div>
+    <h1 class="headline">
+      In 13 weeks: from learners to innovators &nbsp;·&nbsp;
+      from AI users to Design AI builders &nbsp;·&nbsp;
+      from guest lectures to industry partners.
+    </h1>
+    <div class="movements">
+      <div class="movement">
+        <div class="arc">Learners <span class="arrow">→</span> Innovators</div>
+        <div class="body">Reflection reports show identity-level shifts, not just skill gains. Four transformation archetypes recurred across the cohort.</div>
+        <div class="stat">Active learning <strong>4.7 / 5</strong> — top of SUTD range — from <strong>76%</strong> of the cohort surveyed (19 of 25 students).</div>
+      </div>
+      <div class="movement">
+        <div class="arc">AI users <span class="arrow">→</span> Design AI builders</div>
+        <div class="body">Domain experts became builders. From planners to architects to government officers, students shipped working software for real audiences.</div>
+        <div class="stat"><strong>27</strong> working AI applications shipped, using only <strong>no-code Gen AI</strong> (Google AI Studio, Gemini, Claude, Firebase).</div>
+      </div>
+      <div class="movement">
+        <div class="arc">Guest lectures <span class="arrow">→</span> Industry partners</div>
+        <div class="body">Sessions weren't limited to an academic bubble. Real briefs, real stakeholders, real workshops — students debated alongside agencies.</div>
+        <div class="stat">Live engagement with <strong>5</strong> Singapore agencies (JTC, HDB, LTA, NParks, NWCDC); plus potential reach into <strong>Malawi's Ministry of Lands</strong> via a student-officer.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <!-- LEFT: 2x2 matrix -->
+    <div class="matrix-wrap">
+      <div>
+        <h2 class="sec-title">Where the 27 solutions land</h2>
+        <p class="sec-sub">Plotted by deployment maturity (x-axis) and realised impact (y-axis). Colour by domain. Best-effort classification — happy to refine.</p>
+      </div>
+
+      <div class="matrix">
+        <!-- Row 1: top quadrants -->
+        <div class="row-head high">ALREADY<br>MADE<br>IMPACT</div>
+
+        <!-- TL: Prototype + Already impact -->
+        <div class="q">
+          <div class="q-title">PROTOTYPE · ALREADY IMPACT <span class="count">1</span></div>
+          <div class="chips">
+            <span class="chip design" title="Photo-real Background Render — Ray Chua. Satellite imagery merged with bright sketchy lines for planner-readable aerials. Used in planning communication.">Photo-real Background Render</span>
+          </div>
+        </div>
+
+        <!-- TR: Deployed + Already impact (STAR) -->
+        <div class="q star">
+          <div class="q-title">DEPLOYED · ALREADY IMPACT <span class="count">7</span></div>
+          <div class="chips">
+            <span class="chip gov" title="Changi City Vision Voting — Apoorva Madhusudan. Live web app used in the JTC Inter-Agency masterplanning workshop.">Changi City Vision Voting</span>
+            <span class="chip gov" title="Changi Visionary — Tan Song Keat. 8-persona feedback engine for Changi-region masterplan ideas.">Changi Visionary</span>
+            <span class="chip gov" title="Singapore Mirror — Tan Song Keat. 9-persona response engine for Singapore-wide ideas.">Singapore Mirror</span>
+            <span class="chip gov" title="KWATHU — Owen Chikoti. Travel and services app for Malawi, market-validated with lodge owners. Owen is a planning officer at Malawi's Ministry of Lands.">KWATHU</span>
+            <span class="chip gov" title="The Great Master — Lim Shu Ling. Drew on 35+ architects, planners, aviation academics. Used in the JTC masterplanning workshop.">The Great Master</span>
+            <span class="chip work" title="SUTD Procurements Chatbot — Ray, Jonathan, Jing Zhe, Patrick. Web chatbot answering vendor Ariba questions for the SUTD Procurement team.">SUTD Procurements Chatbot</span>
+            <span class="chip learn" title="Neo-Exercise_03 for ASD T4 — Ray Chua. Teaches the next architecture cohort where AI fits at each design stage.">Neo-Exercise_03</span>
+          </div>
+        </div>
+
+        <!-- Row 2: bottom quadrants -->
+        <div class="row-head">POTENTIAL<br>IMPACT</div>
+
+        <!-- BL: Prototype + Potential impact -->
+        <div class="q">
+          <div class="q-title">PROTOTYPE · POTENTIAL IMPACT <span class="count">9</span></div>
+          <div class="chips">
+            <span class="chip citizen" title="HealthMate — Stefan Samuel Raja Pardede. AI doctor & friend: food-safety photo analysis, weight, meds, gastric/BP guidance.">HealthMate</span>
+            <span class="chip work" title="BuildCalc — Stefan Samuel Raja Pardede. Structural estimator for Singapore projects with 3D previews.">BuildCalc</span>
+            <span class="chip work" title="Arch QP Assistant (planned) — Lim Shu Ling. Tracks code changes, pulls applicable clauses for live design scenarios.">Arch QP Assistant</span>
+            <span class="chip learn" title="MathWar — Inhwan Shin. Head-to-head math learning game.">MathWar</span>
+            <span class="chip work" title="Goal Management Partner — Clifton Wong. Web/phone app acting as a personal goals partner.">Goal Management Partner</span>
+            <span class="chip work" title="SUTD Facility Booker — Caroline & Inodee. Recommends rooms based on real requirements (chairs, tables, smart boards).">SUTD Facility Booker</span>
+            <span class="chip gov" title="Green Homes @ NW — ATS — Inodee Fernando, for NWCDC. Multi-user app for household eco-certification end-to-end.">Green Homes ATS</span>
+            <span class="chip design" title="Figure.Ground — Darius Chen. Image → mesh → 3D print. Weeks of CAD collapsed into minutes.">Figure.Ground</span>
+            <span class="chip design" title="Archie Pocket Librarian — Lim Shu Ling. Architecture precedents library with mentor and debate modes.">Archie Pocket Librarian</span>
+          </div>
+        </div>
+
+        <!-- BR: Deployed + Potential impact -->
+        <div class="q">
+          <div class="q-title">DEPLOYED · POTENTIAL IMPACT <span class="count">10</span></div>
+          <div class="chips">
+            <span class="chip learn" title="SUTD Grad Bot — Tan Song Keat. Graduate admissions chatbot.">SUTD Grad Bot</span>
+            <span class="chip citizen" title="Wellness Companion (W.) — Lim Shu Ling. Honest conversation, not streaks & scores. Wisdom of selected authors.">Wellness Companion</span>
+            <span class="chip citizen" title="DensitySense — Caroline (Pham Nguyen Trang Dai). Urban density experienced through sound, not statistics.">DensitySense</span>
+            <span class="chip learn" title="Chinese StrokeHero — Stephanie Loh. Learn characters by playing — strokes as challenges, not drills.">Chinese StrokeHero</span>
+            <span class="chip learn" title="Paath — Nidhishree N Kumar. Fitness × citizen-governance game. Paath means path / lesson.">Paath</span>
+            <span class="chip learn" title="Detective Quizbot — Apoorva Madhusudan. Geography quiz for primary-school students as a detective game.">Detective Quizbot</span>
+            <span class="chip learn" title="A Book Friend — Tracey Chua. Immersive reading assistant; recommends related books.">A Book Friend</span>
+            <span class="chip learn" title="Mentor Lah — Apoorva Madhusudan. Singlish-friendly SUTD graduate-admissions chatbot.">Mentor Lah</span>
+            <span class="chip design" title="OWN (Own what's next) — Darius Chen. Move designers off subscription portfolios onto self-owned websites.">OWN</span>
+            <span class="chip citizen" title="Student Chef — Caroline. Meal planning and food-waste reduction for international students and expats in Singapore.">Student Chef</span>
+          </div>
+        </div>
+
+        <!-- Row 3: x-axis labels -->
+        <div class="cell-empty"></div>
+        <div class="axis-x">← PROTOTYPE</div>
+        <div class="axis-x">DEPLOYED →</div>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="sw gov"></span> Government / public sector</span>
+        <span class="legend-item"><span class="sw citizen"></span> Citizen wellbeing</span>
+        <span class="legend-item"><span class="sw learn"></span> Learning &amp; education</span>
+        <span class="legend-item"><span class="sw work"></span> Professional workflows</span>
+        <span class="legend-item"><span class="sw design"></span> Architecture &amp; design</span>
+        <span class="note">★ marks the strongest quadrant · Hover any chip on screen for the one-line description.</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: JD types + 6:1 balance -->
+    <div class="right-col">
+
+      <!-- JD CHANGE TYPES -->
+      <div>
+        <h2 class="sec-title">Four ways the job description itself changed</h2>
+        <p class="sec-sub">Students re-wrote their own JDs — without being asked to.</p>
+        <div class="jd-grid">
+          <div class="jd-card">
+            <div class="label">01 · Skill substitution</div>
+            <h3>A technical skill drops out — judgement enters.</h3>
+            <div class="who">Stephanie Loh · Urban Planner, HDB</div>
+            <div class="ba">
+              <div class="k">Before</div><div>Data analytics + ArcGIS Pro listed as a core required skill.</div>
+              <div class="k">After</div><div>"Remove data analytics. Add critical thinking &amp; synthesis. AI handles the data work."</div>
+            </div>
+          </div>
+          <div class="jd-card">
+            <div class="label">02 · Role merger</div>
+            <h3>Two career tracks fuse via AI.</h3>
+            <div class="who">Caroline · Planner / Researcher (Vietnam-bound)</div>
+            <div class="ba">
+              <div class="k">Before</div><div>Two distinct career tracks: urban design practice <em>or</em> academic research.</div>
+              <div class="k">After</div><div>"Enhanced Urban Design Specialist + Augmented Urban Researcher" — both AI-supported, held together.</div>
+            </div>
+          </div>
+          <div class="jd-card">
+            <div class="label">03 · Stage shift</div>
+            <h3>Execution moves to interpretation.</h3>
+            <div class="who">James Leo · Architectural Graduate</div>
+            <div class="ba">
+              <div class="k">Before</div><div>"Producing drawings (plans, sections, elevations) using AutoCAD / Revit."</div>
+              <div class="k">After</div><div>"Navigating a messy conceptual environment with AI as a co-designer." Execution → interpretation.</div>
+            </div>
+          </div>
+          <div class="jd-card">
+            <div class="label">04 · Mode shift</div>
+            <h3>From worker inside a system to designer of systems.</h3>
+            <div class="who">Owen Chikoti · Planning Officer, Malawi</div>
+            <div class="ba">
+              <div class="k">Before</div><div>Authoring district development plans, socio-economic profiles, disaster-risk plans.</div>
+              <div class="k">After</div><div>Building KWATHU — a working product with a subscription model and embedded AI chatbot.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BALANCE: 6 positive + 1 critical (stretches to fill remaining column height) -->
+      <div class="balance-section">
+        <div class="balance-head">
+          <h2 class="sec-title">What students said — in proportion</h2>
+          <p class="sec-sub">SUTD attribute cloud: Enjoyable 43% · Worthwhile 29% · Engaging, Interesting, Helpful, Instructive, Organised, Fair each 14%. Unclear at 43% was the only critical attribute. Six positive comments for every one critical.</p>
+        </div>
+        <div class="balance">
+          <div class="positive">
+            <div class="pq">"Significantly improved my practical AI capabilities — applying AI to build actual, working solutions."<cite>End-of-term survey</cite></div>
+            <div class="pq">"One of the most interesting and engaging classes I took throughout my MUSPP journey."<cite>MUSPP student</cite></div>
+            <div class="pq">"Real-world studio engagement — not limited to an academic bubble. External stakeholders actually participated and debated with us."<cite>Student, on what worked</cite></div>
+            <div class="pq">"Fresh, different, extremely applied way of thinking. Appreciate this course being taught."<cite>Student feedback</cite></div>
+            <div class="pq">"Hands-on experience using AI for real-life problems. Readings challenged mindsets and assumptions."<cite>Student, on what they liked</cite></div>
+            <div class="pq">"He encouraged us to think differently and define our role as urban planners in the changing world."<cite>Student on the instructor</cite></div>
+          </div>
+          <div class="nq">
+            "More structure and clearer weekly expectations would help. The open studio model occasionally felt fluid."
+            <cite>Composite of structure feedback — our lowest score, 3.5 / 5.</cite>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ FULL-WIDTH CONCLUDING BAND ============ -->
+  <div class="conclude-band">
+    <div class="label">What it all comes to</div>
+    <div class="col">
+      <blockquote>"This course has significantly improved my practical AI capabilities — applying AI to build actual, working solutions. These skills will be a real asset in my future work, and I look forward to using what I learned to create something meaningful."</blockquote>
+      <cite>— Student, end-of-term survey</cite>
+    </div>
+    <div class="col">
+      <blockquote>"Real-world studio engagement — having external stakeholders from government and educational institutions actually participate and debate with us made the experience incredibly realistic and fascinating."</blockquote>
+      <cite>— Student, on what they liked most</cite>
+    </div>
+    <div class="col bookend">
+      <blockquote>"AI is more than a tool. Design AI means integrating AI — or consciously choosing not to — into every stage of the design process."</blockquote>
+      <cite>— Course statement, 02.546 (instructor framing)</cite>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
